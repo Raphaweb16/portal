@@ -1,0 +1,60 @@
+{% extends 'alunos/painel/base_painel.html' %}
+
+{% block painel_content %}
+
+
+<div class="container py-5">
+
+    <h1> {{ titulo_pagina }} </h1>
+
+
+    <form method="post" novalidate>
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+        <div class="form-field mb-3">
+            <label for="{{field.id_for_label}}">
+                {{field.label}}
+            </label>
+
+            {{field}}
+
+            <!-- campo de texto de ajuda para o usuario  -->
+            {% if field_help_text %}
+            <div class="form-text">
+                {{field.help_text}}
+            </div>
+            {% endif %}
+
+            <!-- caso tenha algum erro no campo  -->
+            {% for error in field.errors %}
+            <div class="fg-danger mt-1">
+                {{error}}
+            </div>
+            {% endfor %}
+
+        </div>
+        {% endfor %}
+
+
+        <div class="d-flex gap-2">
+
+            <button type="submit" class="btn-solid theme-primary">
+                Salvar
+            </button>
+
+            <a href="{% url 'alunos:painel_cursos' %}"
+            class="btn-outline theme-secondary"
+            >
+                Cancelar
+            </a>
+
+        </div>
+
+            
+    </form>
+</div>
+
+{% endblock %}

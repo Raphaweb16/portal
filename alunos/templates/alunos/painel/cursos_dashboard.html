@@ -1,0 +1,35 @@
+{% extends 'alunos/painel/base_painel.html' %}
+
+{% block painel_content %}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h1>Cursos</h1>
+        <p>{{ total_cursos }} cursos cadastrados</p>
+    </div>
+<a href="{% url 'alunos:curso_criar' %}" class="btn btn-primary">
+    Novo curso</a>
+</div>
+
+{% for curso in cursos %}
+
+<article class="card mb-3">
+    <div class="card-body">
+         <h2>{{curso.titulo}}</h2>
+         <p>{{curso.carga_horaria}} horas </p>
+
+         <a href="{% url 'alunos:curso_editar' curso.pk %}">Editar</a>
+         <a href="{% url 'alunos:curso_deletar' curso.pk %}">Deletar</a>
+
+    </div> 
+
+</article>
+
+{% empty %}
+
+<p>Nenhum curso cadastrado.</p>
+
+{% endfor %}
+
+
+{% endblock %}
