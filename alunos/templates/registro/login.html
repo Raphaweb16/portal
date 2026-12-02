@@ -1,0 +1,70 @@
+{% extends "alunos/base.html" %} 
+
+
+{% block title %}Entrar | Portal de Cursos {% endblock %} 
+
+{% block content %}
+<section class="login-section">
+  <div class="container d-flex justify-content-center">
+    <div class="card login-card">
+      <div class="card-body p-4 md:p-5">
+        <h1 class="h2 mb-2">Entrar no portal</h1>
+
+
+        <form method="post" novalidate>
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label for="{{form.username.id_for_label}}">
+                    {{form.username.label}}
+                </label>
+
+                {{form.username}}
+
+                {% for error in form.username.errors %}
+
+                <div class="fg-danger mt-1">
+                     {{error}}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+
+                <label for="{{form.password.id_for_label}}">
+                    <!-- acessando o valor da label do password que definimos no form.py -->
+                    {{form.password.label}}
+                </label>
+<!-- rederizando o input   -->
+                {{form.password}}
+<!-- caso ocorra algum erro nas informacoes serao apresentadas para o user. -->
+                {% for error in form.password.errors %}
+
+                <div class="fg-danger mt-1">
+                     {{error}}
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn-solid theme-primary w-100">
+                Login
+            </button>
+           {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+
+           {% endif %}
+           
+          
+
+        </form>
+
+
+
+        
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

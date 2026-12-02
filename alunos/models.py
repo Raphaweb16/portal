@@ -37,3 +37,31 @@ class Curso(models.Model):
     #     # a forma de texto/string
     #     return self.titulo()   
     # valores booleanos verdadeiro ou falso 
+
+
+class Turma (models.Model):
+        STATUS_CHOICES = [
+                ("planejada", "Planejada"),
+                ("aberta", "Aberta"),
+                ("encerrada", "Encerrada")
+          ]
+# chave estrangeira que conecta uma entidade a outra
+
+        curso = models.ForeignKey(
+           Curso,
+           on_delete = models.CASCADE,
+           related_name="turmas"
+        )
+        
+        data_inicio=models.DataField()
+        horario = models.TimeField()
+        vagas = models.PositiveIntegerField()
+        status = models.CharField(
+              max_lenght=20,
+              choices = STATUS_CHOICES,
+              default="planejada"
+        )
+    
+        def __str__(self) -> str:
+              return f'{self.curso.titulo}'
+    

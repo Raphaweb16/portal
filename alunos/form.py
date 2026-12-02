@@ -6,27 +6,28 @@ from django.contrib.auth.forms import AuthenticationForm
 
 # AuthenticationForm reponsável por autenticar usuario
 class LoginForm(AuthenticationForm):
-     username = form.Charfield(
+    username = forms.CharField(
          label= "Usuário",
          widget= forms.TextInput(
-             attrs={
+            attrs={
              "class":"form-control",
              "placeholder": "Digite seu usuário"
-             } 
-         )
-     )
-
-password= forms.CharField(
-    label="Senha",
-    strip=False,
-    widget= forms.PasswordInput(
-        attrs={
-         "class":"form-control",
-             "placeholder": "Digite sua senha"
-        }     
-
+            } 
+        )
     )
-) 
+
+    password= forms.CharField(
+        label="Senha",
+        strip=False,
+        widget= forms.PasswordInput(
+            attrs={
+            "class":"form-control",
+                "placeholder": "Digite sua senha"
+            }     
+
+        )
+    ) 
+
 class CursoForm(ModelForm):
     class Meta: 
         model= Curso
